@@ -40,7 +40,7 @@ flowchart TD
     G6_B0 --> G6_B0_P0["🛡️ sbom-contains-changelog"]
     S --> G7["📂 OSPS-BR-05"]
     G7 --> G7_B0["⚡ Block 1"]
-    G7_B0 --> G7_B0_P0["🛡️ sbom-contains-lockfile"]
+    G7_B0 --> G7_B0_P0["🛡️ Dependency Lockfile in SBOM"]
     S --> G8["📂 OSPS-BR-06"]
     G8 --> G8_B0["⚡ Block 1"]
     G8_B0 --> G8_B0_P0["🛡️ slsa-has-attestation"]
@@ -601,14 +601,14 @@ Checked through the release SBOM with the `sbom/sbom-contains-lockfile` policy, 
 flowchart TD
     G["📂 OSPS-BR-05"]
     G --> G_B0["⚡ Block 1"]
-    G_B0 --> G_B0_P0["🛡️ sbom-contains-lockfile"]
+    G_B0 --> G_B0_P0["🛡️ Dependency Lockfile in SBOM"]
 ```
 
 ### Block: `block-1` (assert: AND)
 
-#### Policy: `sbom-contains-lockfile`
+#### Dependency Lockfile in SBOM
 
-Checks for a language dependency lockfile among the SBOM files
+Looks through the files listed in the project's SBOM for a language dependency lockfile, such as those of Go, Python, npm or Ruby tooling, in any directory of the project, and fails when none is found.
 
 ##### Overview
 
@@ -626,6 +626,7 @@ Checks for a language dependency lockfile among the SBOM files
 
 **Attestation types:**
 - `https://spdx.dev/Document`
+- `https://spdx.dev/Document/v3`
 - `https://cyclonedx.org/bom`
 
 **Evaluation:**
@@ -634,12 +635,12 @@ size(outputs["files"]) > 0
 ```
 
 **Outputs:**
-- `files`: `sboms[0].get_node_list().get_nodes().filter(n, (n.name == 'requirements.txt' ...`
+- `files`: `sboms[0].get_node_list().get_nodes().filter(n, ['requirements.txt', 'poetry.l...`
 
 **On pass:** Found a package lock file
 
 **On fail:** Could not detect a package lock file
-**Guidance:** Ensure your project uses go, pypy, npm or ruby gems tooling o handle dependencies
+**Guidance:** Ensure your project uses Go, Python, npm or RubyGems tooling to handle its dependencies, and that the file it writes (go.mod, go.sum, requirements.txt, poetry.lock, package-lock.json or Gemfile.lock) is in the repository
 
 
 ## Signed Releases
